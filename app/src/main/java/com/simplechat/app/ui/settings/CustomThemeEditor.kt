@@ -52,8 +52,6 @@ import com.simplechat.app.data.WallpaperFiles
 import com.simplechat.app.ui.common.BubbleShapeOut
 import com.simplechat.app.ui.common.cropTo
 import com.simplechat.app.ui.theme.LocalBackdropSource
-import com.simplechat.app.ui.theme.BubbleBackdrop
-import com.simplechat.app.ui.theme.LocalBubbleBackdrop
 import com.simplechat.app.ui.theme.LocalChatColors
 import com.simplechat.app.ui.theme.userBubbleBackground
 import com.simplechat.app.ui.theme.floatingPanelSurface
@@ -321,15 +319,7 @@ internal fun ThemeChatSample(
 ) {
     val colors = LocalChatColors.current
     val bubbleSurface = floatingPanelSurface(InterfaceControl.USER_BUBBLE)
-    val backdrop = rememberBackdropSource(
-        liveBlur && needsLiveSurface(InterfaceControl.INPUT, InterfaceControl.SCROLL_BUTTON, InterfaceControl.USER_BUBBLE),
-    )
-    val bubbleEnabled = needsLiveSurface(InterfaceControl.USER_BUBBLE)
-    // 预览里的气泡直接用同一份预览内容源（壁纸+示例内容），与主聊天页只取壁纸不同。
-    val bubbleBackdrop = remember(backdrop, bubbleEnabled) {
-        if (bubbleEnabled && backdrop != null) BubbleBackdrop(backdrop.haze) else null
-    }
-    CompositionLocalProvider(LocalBubbleBackdrop provides bubbleBackdrop) {
+    val backdrop = rememberBackdropSource(liveBlur && needsLiveSurface(InterfaceControl.INPUT, InterfaceControl.SCROLL_BUTTON))
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().backdropSource(backdrop, drawBackground)) {
             Box(Modifier.clearAndSetSemantics {}) {
@@ -377,7 +367,6 @@ internal fun ThemeChatSample(
                 PreviewTouchShield(Modifier.matchParentSize())
             }
         }
-    }
     }
 }
 

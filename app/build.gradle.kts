@@ -36,7 +36,6 @@ val appVersionName = "1.2.7-beta.2"
 android {
     namespace = "com.simplechat.app"
     compileSdk = 37
-    compileSdkMinor = 2
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
@@ -144,10 +143,6 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
-    implementation(libs.haze)
-    implementation(libs.haze.blur)
-    implementation(libs.haze.blur.materials)
-
     implementation(libs.markdown.renderer)
     implementation(libs.markdown.renderer.m3)
     implementation(libs.markdown.renderer.code)
@@ -165,6 +160,7 @@ dependencies {
 
     testImplementation(libs.junit)
 }
+
 
 
 
